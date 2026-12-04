@@ -1,0 +1,33 @@
+/*
+  CubeOffice 外壳样式表 —— 结构与几何。
+
+  颜色一律用 @ 占位符，由 CubeOfficeApplication.ResolveShellCss 按当前色板注入。
+  占位符名与 Works.* 色键一一对应，只有一张词表（ShellPlaceholders），
+  不再另建一套外壳色名——造第二套的结果是同一个机身色存两个键、改一个忘一个。
+
+  三条实测结论，改之前先读：
+  1. 显式设过本地属性的控件，CSS 盖不过它。外壳控件别写死 Foreground / Background。
+  2. 加了 padding 的文本块必须显式 white-space: nowrap，否则中文按字换行。
+  3. CSS 进不去 ControlTemplate 内部，那里只能靠 FluentJalium 的令牌或 Works 的色键。
+
+  色阶（定义在 Palette.Light.jalxaml 头注释）：
+    @stage  画布，最远最暗        @rail  机身（标题栏/标签条/状态栏）
+    @paper  主工具栏 + 选中标签    @line  1px 分隔线
+*/
+.status-text {
+  color: @muted;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.doc-title {
+  color: @secondary;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.placeholder-text {
+  color: @muted;
+  font-size: 15px;
+  white-space: nowrap;
+}
