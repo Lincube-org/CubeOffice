@@ -1,0 +1,49 @@
+<Window x:Class="CubeOffice.App.CubeOfficeWindow"
+        xmlns="http://schemas.jalium.ui/2024"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fl="clr-namespace:FluentJalium.Controls;assembly=FluentJalium"
+        xmlns:prim="clr-namespace:Jalium.UI.Controls.Primitives;assembly=Jalium.UI.Managed"
+        Title="CubeOffice" Width="1360" Height="860"
+        Background="{DynamicResource Works.Stage}"
+        ExtendContentIntoTitleBar="True"
+        TitleBarStyle="Custom"
+        IsShowTitleBar="False"
+        FontFamily="MiSans">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <!-- 1. 标题栏。只放窗口标识与它自己的按钮，不挂任何配置项。
+            Office 的标题栏上没有设置入口，设置走"文件 → 选项"，是一个整页。
+            之前那个齿轮去掉了（12-04）。 -->
+    <TitleBar Grid.Row="0" x:Name="AppTitleBar" Height="38"
+              IsShowTitle="True" Title="CubeOffice"
+              Background="{DynamicResource Works.Rail}"
+              BorderBrush="{DynamicResource Works.Line}" BorderThickness="0,0,0,1"
+              Padding="14,0,8,0" FontSize="13" FontWeight="SemiBold"
+              Foreground="{DynamicResource Works.Ink}" />
+
+    <!-- 2. 标签条 -->
+    <fl:FluentTabView Grid.Row="1" x:Name="TabView" Height="42"
+                      Background="{DynamicResource Works.Rail}"
+                      IsAddButtonVisible="True" />
+
+    <!-- 3. 文档区 + 设置整页。
+            设置是一个整页，覆盖文档区，不是浮层弹窗——和 Office 的"文件 → 选项"一致。
+            页自带返回按钮，不靠 light dismiss 关掉。 -->
+    <Grid Grid.Row="2">
+      <Grid x:Name="DocumentHost" />
+      <Grid x:Name="SettingsPage" Visibility="Collapsed"
+            Background="{DynamicResource Works.Paper}" />
+    </Grid>
+
+    <!-- 4. 状态栏 -->
+    <StatusBar Grid.Row="3" x:Name="StatusBar" Height="26"
+               Background="{DynamicResource Works.Rail}"
+               BorderBrush="{DynamicResource Works.Line}" />
+  </Grid>
+</Window>
